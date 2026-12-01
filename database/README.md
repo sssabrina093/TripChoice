@@ -1,49 +1,110 @@
-# TripChoice 数据库（MySQL + Navicat）
+# TripChoice Database (MySQL and Navicat)
 
-Navicat 是管理客户端，应用连接 MySQL 服务。需要 MySQL 8.0.16 或以上，数据库 tripchoice；密码配置在 backend/.env。
+TripChoice stores persistent application records in MySQL. Navicat is an optional administration client. The application requires MySQL 8.0.16 or newer and uses the `tripchoice` database by default. Configure the connection in the local `backend/.env` file using `backend/.env.example` as a template.
 
-## 初始化与迁移
+## Initialization and migrations
 
-1. 新数据库在 Navicat 执行 001_schema.sql，再执行 002_seed.sql；已有业务表不要重复导入初始化脚本。
-2. backend 目录运行 `node migrate.mjs` 创建持久会话表。
-3. 运行 `node migrate-features.mjs` 创建管理员、协作、评价表；或在 Navicat 执行 004_features.sql。
-4. 可运行 `node seed-places.mjs` 导入 003_places.json 的补充景点，原有景点不重复插入。
-5. 运行 `node seed-malls.mjs` 导入 005_malls.json 的商场数据（需要已有 Shopping Malls 分类）。
-6. 运行 `node seed-more-places.mjs` 导入 006_more_places.json 的 35 个补充地点及多对多分类。脚本在事务内执行，可重复运行，不覆盖原有地点或用户数据。本次导入后共 53 个地点、10 个分类；一个地点可属于多个分类。
+For a fresh installation:
 
-006_more_places.json 包含英文简介、行政区、经纬度、已检查的图片链接和来源页面，覆盖主题公园、博物馆、历史建筑、海滩、离岛、自然路线及市场。资料来源为对应 Wikipedia / Wikidata 条目及 Wikimedia Commons 图片页面；标志和地图缩略图已为大馆、南丫岛和地质公园替换为实景照片。坐标是地点参考点，并非经过验证的步行入口。未导入开放时间或实时票价。
+1. Execute `001_schema.sql`, followed by `002_seed.sql`, using Navicat or the MySQL client. The first script creates and selects `tripchoice`. Run subsequent scripts against that database. The base seed contains three attractions and the initial lookup values.
+2. Install the backend dependencies and configure `backend/.env` as described in the root README.
+3. From `backend/`, run `node migrate.mjs` to create the persistent session table, then `node migrate-features.mjs` to create the administrator, collaboration, and review tables. Alternatively, execute `002_sessions.sql` and `004_features.sql` directly against `tripchoice`.
 
-如需重新获取公开资料，可运行 `node seed-more-places.mjs --fetch`。网络获取与数据库导入分开；先检查生成的数据文件，再运行不带参数的导入命令。资料缺少照片或坐标的候选地点会跳过。
+Do not reimport the initial schema or base seed into an existing installation with business records. The migration scripts can be rerun without clearing existing records.
 
-本机数据库本次已完成迁移，新功能已连接实际 MySQL，无需重复导入。管理员邮箱按用户本次选择设置。
+## Attraction catalogue
 
-## 表与约束
+The JSON files retain attraction descriptions, districts, coordinates, photographs, and source links:
 
-- users、sessions：用户和持久会话，密码与令牌不存明文。
-- destinations、places、categories、place_categories：目的地、景点、多对多分类。
-- saved_places：用户与地点联合唯一，个人收藏与备注。
-- trips、trip_days、itinerary_items、transport_modes：旅行、每日安排、顺序、交通；version 防止并发覆盖。
-- expenses、expense_categories：DECIMAL 金额与支出分类；trip_budget_summary 聚合视图。
-- visited_destinations：个人已去地点。
-- admin_users：管理员 ID，关联 users。
-- trip_members：行程与用户联合主键，viewer/editor 角色、invited/accepted 状态。
-- place_reviews：景点与用户联合主键，每人每景点一条评价，评分 1–5。
+| File | Contents |
+| --- | --- |
+| `003_places.json` | 9 additional attractions |
+| `005_malls.json` | 6 shopping malls |
+| `006_more_places.json` | 35 additional places and their category memberships |
 
-全部迁移后有 17 张表和 1 个预算视图。Navicat 可用以下只读查询展示功能：
+Run the import scripts from `backend/` after configuring its database connection:
+
+```powershell
+node seed-places.mjs
+```
+
+The shopping mall importer requires the `Shopping Malls` category. Create it in the selected `tripchoice` database if it is missing:
+
+```sql
+INSERT IGNORE INTO categories(name) VALUES ('Shopping Malls');
+```
+
+Then continue from `backend/`:
+
+```powershell
+node seed-malls.mjs
+node seed-more-places.mjs
+```
+
+Together with the three base attractions, these files provide 53 places and 10 categories in a fresh database. A place can belong to multiple categories through `place_categories`. Imports use transactions and skip existing place records, preserving existing places and user data.
+
+The catalogue covers theme parks, museums, heritage buildings, beaches, islands, walking routes, and markets. Source links identify the corresponding Wikipedia or Wikidata entries, Wikimedia Commons photographs, and selected official venue pages. Coordinates are reference points rather than verified pedestrian entrances. Opening hours and live ticket prices are not included.
+
+To refresh the public metadata, run `node seed-more-places.mjs --fetch`. Review the resulting JSON before importing it with the command without `--fetch`. Fetching and database insertion are separate operations. Candidate places without the required coordinates or photographs are skipped.
+
+## Video demonstration data
+
+After importing the complete attraction catalogue, run this command from `backend/`:
+
+```powershell
+node seed-video-demo.mjs
+```
+
+The seed adds six fictional ordinary users, eight trips, 18 itinerary days, 39 stops, 32 expenses, 22 saved places, and 118 reviews. It prints the demo login details. It uses existing tables, grants no administrator roles, and preserves existing application accounts and trips. Account and trip names identify the demo records; comments and amounts are fictional.
+
+Repeated runs skip existing demo records without resetting edits. If an original demo review, saved place, or entire demo trip has been deleted, rerunning the seed can recreate that missing record. These demo records are separate from the synthetic datasets used for performance evaluation.
+
+## Tables and constraints
+
+After all migrations, the database contains **17 tables and one budget summary view**:
+
+| Tables or view | Purpose |
+| --- | --- |
+| `users`, `sessions` | Accounts and persistent sessions; password hashes and token digests are stored instead of plaintext credentials |
+| `destinations`, `places`, `categories`, `place_categories` | Destinations, attractions, and many-to-many category memberships |
+| `saved_places` | Personal favourites and notes, unique for each user and place |
+| `trips`, `trip_days`, `itinerary_items`, `transport_modes` | Trips, relative day numbers, ordered stops, and transport options |
+| `expenses`, `expense_categories` | Planned and actual spending with decimal monetary values |
+| `trip_budget_summary` | View aggregating spending and the remaining budget for each trip |
+| `visited_destinations` | Destinations marked as visited by each user |
+| `admin_users` | Administrator roles associated with registered accounts |
+| `trip_members` | Viewer or editor permissions, with invited or accepted membership status |
+| `place_reviews` | One review per user and place, with a rating from 1 to 5 |
+
+Foreign keys maintain referential integrity. Composite keys and unique constraints prevent duplicate favourites, reviews, day numbers, and itinerary positions. The backend uses transactions for related itinerary, budget, and permission updates. Trip versions detect conflicting edits. Do not manually change version numbers or delete related records while demonstrating application workflows.
+
+New accounts are ordinary users. To grant administrator access to a deliberately selected, already registered account, run `node migrate-features.mjs "registered-user@example.com"` from `backend/`, replacing the example address with that account's email.
+
+## Read-only demonstration queries
+
+The following queries can be run in Navicat or the MySQL client.
+
+### Attraction review counts and average ratings
 
 ```sql
 USE tripchoice;
 SELECT p.name,COUNT(r.user_id) AS reviews,ROUND(AVG(r.rating),1) AS rating
 FROM places p LEFT JOIN place_reviews r ON r.place_id=p.id GROUP BY p.id,p.name;
+```
 
+### Planned and actual spending by category
+
+```sql
 SELECT t.name,COALESCE(c.name,'Uncategorized') AS category,
        SUM(e.planned_amount) AS planned,SUM(e.actual_amount) AS actual
 FROM expenses e JOIN trips t ON t.id=e.trip_id
 LEFT JOIN expense_categories c ON c.id=e.category_id
 GROUP BY t.id,t.name,c.id,c.name;
+```
 
+### Collaboration roles and invitation status
+
+```sql
 SELECT t.name,u.display_name,m.role,m.status
 FROM trip_members m JOIN trips t ON t.id=m.trip_id JOIN users u ON u.id=m.user_id;
 ```
-
-外键保持引用完整性；行程变更、排序、预算替换和权限变更由后端事务处理。不要手工改版本号或删除关联记录。

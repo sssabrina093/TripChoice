@@ -1,77 +1,130 @@
-# TripChoice API
+# TripChoice Backend API
 
-## DeepSeek travel assistant
+The Express and MySQL2 backend provides authentication, attraction queries, account-based trips, budgets, reviews, collaboration, catalogue administration, and optional DeepSeek itinerary suggestions. It listens on `127.0.0.1:3001` by default.
 
-The sidebar uses `POST /api/assistant/chat` through Express and the direct DeepSeek provider in the AI SDK. It requires a signed-in account. `GET /api/assistant/status` reports configuration availability without exposing the key.
+## Setup and startup
 
-Set `DEEPSEEK_API_KEY` and `DEEPSEEK_MODEL=deepseek-flash` in `backend/.env`, then restart the backend. Never put the key in frontend code or a `VITE_` environment variable. Model names follow the [DeepSeek API documentation](https://api-docs.deepseek.com/).
-
-Messages are kept in browser memory for the current account, cleared on account changes and not saved in MySQL. Only questions and recent conversation history are sent by default. The optional “Share current itinerary and budget” checkbox adds the visible day/stop/time/transport snapshot and total budget, excluding account details and private notes. The backend supplies a small public place catalogue. The assistant only gives suggestions; it cannot modify trips or book travel.
-
-Requests are limited to 2,000 characters per question, 13 messages, 8 calls per user per minute and one active call per user. Provider calls time out after 45 seconds and have no automatic paid retries. Upstream credentials and error bodies are never returned to the browser. Limits are per process; a multi-instance deployment would need a shared rate-limit store.
-
-Run `node check-assistant.mjs` for mocked API/provider checks (no paid calls). `node check-assistant-live.mjs` performs one small real DeepSeek connection test with the configured key, without sending account or trip data. No database migration is required.
-
-Express + mysql2，默认监听 `127.0.0.1:3001`。在本地 `.env` 配置 MySQL，不提交密码。新环境先导入 database/001_schema.sql 与 002_seed.sql，然后在本目录执行：
+For a fresh installation, first import `database/001_schema.sql` and `database/002_seed.sql` as described in the root README. Then run these commands from `backend/`:
 
 ```powershell
-npm.cmd install
+npm.cmd ci
+Copy-Item .env.example .env
+```
+
+Set the MySQL connection values in the local `.env` file. Keep an existing configured `.env` when updating the project. The committed example contains blank credentials rather than local secrets.
+
+Apply the migrations and start the API:
+
+```powershell
 node migrate.mjs
 node migrate-features.mjs
 npm.cmd run dev
 ```
 
-GET `/api/health` 应返回 database: connected。管理员必须先注册，再运行 `node migrate-features.mjs "已注册邮箱"` 授权指定账号，其他用户默认普通用户。迁移可重复运行，保留业务数据。
+`GET /api/health` should report `database: connected`. Run the frontend separately and open its Vite address to use the application.
 
-## API
+New accounts have ordinary user permissions. To grant administrator access to a selected account, register it first, then run `node migrate-features.mjs "registered-user@example.com"`, replacing the example address. The migrations can be rerun while preserving existing business records. See `../database/README.md` for attraction imports and optional video demonstration data.
 
-所有路径以 `/api` 开头。私人接口使用 `Authorization: Bearer <token>`，服务端从会话获取身份。
+## API routes
 
-| 模块 | 接口 |
+All routes below use the `/api` prefix. Private routes require `Authorization: Bearer <token>`. The backend resolves the account identity from the session.
+
+| Module | Routes |
 | --- | --- |
-| 登录 | POST /auth/register、/auth/login、/auth/logout；GET /auth/me |
-| 景点 | GET /places?q=&category=&district=&page=1&pageSize=6；GET /categories、/options |
-| 评价 | GET /places/:id/reviews?page=1；GET/PUT/DELETE /places/:id/review（自己的评价） |
-| 行程 | GET/POST /trips；GET/PUT/DELETE /trips/:id |
-| 每日安排 | PUT /trips/:id/days/:day/items |
-| 预算 | GET/PUT /trips/:id/budget，GET 包含分类聚合 categories |
-| 收藏 | GET /saved；PUT/DELETE /saved/:placeId |
-| 已去地点 | GET/POST /visited；DELETE /visited/:id |
-| 协作 | GET /collaboration/invitations；POST /collaboration/:id/invitation 接受/拒绝 |
-| 成员 | GET/POST /collaboration/:id/members；PUT/DELETE /collaboration/:id/members/:userId |
-| 管理员 | GET /admin/stats；POST /admin/places、/admin/categories；PUT/DELETE /admin/places/:id、/admin/categories/:id |
+| Authentication | `POST /auth/register`, `/auth/login`, `/auth/logout`; `GET /auth/me` |
+| Profile | `PATCH /auth/me` |
+| Catalogue | `GET /places?q=&category=&district=&page=1&pageSize=6`; `GET /categories`, `/options` |
+| Reviews | `GET /places/:id/reviews?page=1`; `GET/PUT/DELETE /places/:id/review` for the current user's review |
+| Trips | `GET/POST /trips`; `GET/PUT/DELETE /trips/:id` |
+| Daily itinerary | `PUT /trips/:id/days/:day/items` |
+| Budget | `GET/PUT /trips/:id/budget`; the response includes category aggregates |
+| Favourites | `GET /saved`; `PUT/DELETE /saved/:placeId` |
+| Visited destinations | `GET/POST /visited`; `DELETE /visited/:id` |
+| Invitations | `GET /collaboration/invitations`; `POST /collaboration/:id/invitation` to accept or decline |
+| Trip members | `GET/POST /collaboration/:id/members`; `PUT/DELETE /collaboration/:id/members/:userId` |
+| Administration | `GET /admin/stats`; `POST /admin/places`, `/admin/categories`; `PUT/DELETE /admin/places/:id`, `/admin/categories/:id` |
+| AI assistant | `GET /assistant/status`; `POST /assistant/chat`; `POST /assistant/plans/:id/confirm` |
 
-注册：`{email,password,displayName}`，密码 10–128 字符，scrypt 哈希。数据库保存令牌 SHA-256 摘要，会话 8 小时过期，重启不丢失。
+### Authentication and profile
 
-创建行程：`{name,destination_id,start_date,end_date}`；修改还需 version。每日安排：`{version,items:[{place_id,arrival_time:"10:00",transport_mode_id:null,note:""}]}`。预算：`{version,budget:100,expenses:[{name:"Lunch",planned_amount:30,actual_amount:25,category_id:null}]}`，金额使用行程币种，不含汇率换算。
+Registration accepts `{email,password,displayName}`. Passwords must contain 10 to 128 characters and are hashed with scrypt. The database stores SHA-256 session token digests. Sessions expire after eight hours and survive a backend restart.
 
-邀请：`{email,role:"viewer"}` 或 editor；回复：`{action:"accept"}` 或 decline。接受前不能访问行程。只有所有者可管理成员或删除行程。评价：`{rating:5,comment:"..."}`，评分 1–5，评论最多 2000 字符。
+`PATCH /auth/me` accepts `{displayName}` and updates only the current user's name, with a length of 1 to 80 characters. It cannot change the email address, account ID, or administrator role.
 
-写入使用事务、外键和版本校验。过期版本返回 409，只读成员写入返回 403，无权读取行程返回 404。管理员权限每次请求查库。预算使用 SUM/GROUP BY，评价使用 AVG/COUNT，成员和分类使用关联查询。
+### Trips and budgets
 
-## 验证
+Creating a trip accepts `{name,destination_id,start_date,end_date}`. Updating a trip also requires its current `version`.
 
-在配置好的本地开发数据库执行：
+A daily itinerary replacement accepts:
+
+```json
+{
+  "version": 1,
+  "items": [
+    {"place_id": 1, "arrival_time": "10:00", "transport_mode_id": 1, "note": "Morning walk"}
+  ]
+}
+```
+
+A budget replacement accepts:
+
+```json
+{
+  "version": 2,
+  "budget": 100,
+  "expenses": [
+    {"name": "Lunch", "planned_amount": 30, "actual_amount": 25, "category_id": null}
+  ]
+}
+```
+
+Use the latest version returned by the API for each subsequent update. Amounts are in the trip's currency; exchange-rate conversion is not implemented.
+
+### Collaboration and reviews
+
+An invitation accepts `{email,role:"viewer"}` or the `editor` role. Its recipient responds with `{action:"accept"}` or `{action:"decline"}`. Invitees cannot read the trip before accepting. Only owners can manage members or delete trips.
+
+A review accepts `{rating:5,comment:"..."}`. Ratings must be integers from 1 to 5, and comments may contain up to 2,000 characters. Each account has at most one review per attraction.
+
+### Data consistency and permissions
+
+The backend uses parameterized SQL, foreign keys, input validation, and transactions for related updates. Stale trip versions return HTTP 409, writes by view-only members return HTTP 403, and attempts to read inaccessible trips return HTTP 404. Administrator permissions are checked against the database for each request.
+
+Budget summaries use `SUM` and `GROUP BY`; review summaries use `AVG` and `COUNT`. Collaboration and category queries use table joins. A complete frontend save makes multiple API requests; each related backend operation has its own transaction boundary.
+
+## DeepSeek travel assistant
+
+The sidebar calls `POST /api/assistant/chat` through the direct DeepSeek provider in the Vercel AI SDK. It requires a signed-in account. `GET /api/assistant/status` reports configuration availability without exposing credentials.
+
+Set `DEEPSEEK_API_KEY` in the local `backend/.env` and restart the backend. `DEEPSEEK_MODEL` defaults to `deepseek-flash`. Model identifiers follow the [DeepSeek API documentation](https://api-docs.deepseek.com/). Keep the provider credential on the server; never give it a frontend `VITE_` prefix.
+
+By default, requests include the question and recent conversation history. The optional **Share current itinerary and budget** checkbox adds a bounded snapshot of visible stops, times, transport options, and total budget, excluding account details and private notes. The backend also supplies a small public attraction catalogue. Messages remain in browser memory for the current account and are not saved in MySQL.
+
+Limits include 2,000 characters per question, up to 13 messages, eight calls per user per minute, one active call per user, and ten active calls across the process. The AI SDK call has a 60-second timeout and no automatic retries. Upstream credentials and raw provider error bodies are not returned to the browser. Rate limits are local to one backend process; multiple server instances would require shared rate-limit state.
+
+### Itinerary proposals and confirmation
+
+A chat response contains a reply and an optional structured proposal. Proposals use validated catalogue places, one destination, up to 14 days, and at most six stops per day. Chatting and generating a proposal do not write a trip to MySQL. The user previews the stops, chooses a start date, and selects **Agree & save itinerary**.
+
+`POST /api/assistant/plans/:id/confirm` accepts `{confirmed:true,start_date:"2026-12-12"}`. The server binds the proposal to its owner, ignores replacement plan or user fields, and creates the trip, days, stops, and total budget within one transaction. Existing trips are retained. Budget amounts are estimates rather than actual expenses. Repeated or concurrent confirmations of the same proposal return the same saved trip during the proposal's lifetime.
+
+Pending proposals and confirmation receipts remain in server memory for one hour. A backend restart clears them; saved trips remain in MySQL. Generate a new proposal if an unsaved one expires. A shared durable proposal store would be needed for multiple backend instances. This feature uses the existing database tables.
+
+## Verification
+
+Run checks against a configured local development database. Tests create temporary records and clean them up:
 
 ```powershell
 node check-trips.mjs
 node check-frontend.mjs
 node check-features.mjs
+node check-profile-export.mjs
+node check-assistant.mjs
+node check-assistant-plans.mjs
 ```
 
-测试生成唯一临时记录并清理，覆盖保存/重新读取、搜索分页、评价去重、分类统计、协作权限、并发冲突和管理员限制。不要指向生产数据库。上线时使用仅有应用必要权限的 MySQL 账号。
+Coverage includes persistence and reloading, date handling, ordered stops, budgets, search and pagination, review uniqueness, category summaries, account isolation, collaboration permissions, stale versions, administrator restrictions, profile validation, export formatting, and HTML escaping.
 
-个人资料：PATCH /api/auth/me {displayName}，只更新当前会话用户的名称，校验 1–80 字符；邮箱、用户 ID 和管理员权限不能通过此接口修改。无需数据库迁移。
-测试：node check-profile-export.mjs，验证名称校验、账号隔离、数据库持久化及重新登录，同时检查导出日期、金额和 HTML 转义。
+`check-assistant.mjs` uses mocked provider responses. `check-assistant-plans.mjs` uses temporary database records and a mocked provider to verify confirmation, persistence, rollback, permissions, and retries. Neither makes paid AI calls.
 
-## DeepSeek itinerary proposals
-
-Set `DEEPSEEK_API_KEY` in `backend/.env` and restart the backend. The key is never sent to the browser. `DEEPSEEK_MODEL` defaults to `deepseek-flash`.
-
-`POST /api/assistant/chat` requires login and returns a reply plus an optional itinerary proposal. Proposals use verified catalogue places, up to 14 days and 6 stops per day. Chatting and generating a proposal do not write to MySQL. The user previews the stops, chooses a start date, then selects **Agree & save itinerary**.
-
-`POST /api/assistant/plans/:id/confirm` accepts `{confirmed:true,start_date:"2026-12-12"}`. The server binds the proposal to its owner, ignores replacement plan/user fields, and creates the trip, days, stops and budget in one transaction. Existing trips are not overwritten. Budget values are estimates, not actual expenses. Repeated/concurrent confirmations of the same proposal return the same trip during its lifetime.
-
-Pending proposals and confirmation receipts live in server memory for one hour; a server restart clears them. Saved trips remain in MySQL. Generate a new proposal if an unsaved one expires. This local single-process implementation would need a shared durable proposal store before scaling across servers. No database migration is required.
-
-Verification: `node check-assistant.mjs` uses mocked provider responses. `node check-assistant-plans.mjs` uses temporary accounts in the configured development database, verifies persistence/rollback/permissions/retries, and cleans up its records. Neither test makes paid AI calls.
+`node check-assistant-live.mjs` is a separate optional connection check that makes one small real DeepSeek request using the configured key, without sending account or trip data. Use a MySQL account with only the privileges required by the application when deploying the service.

@@ -1,27 +1,64 @@
-# TripChoice 前端
+# TripChoice Frontend
 
-React + Vite，连接 Express API 和 MySQL。浅绿色界面，地图保留现有 MapLibre / Stadia Maps 配置。
+The React and Vite frontend connects to the Express API and MySQL. It provides attraction discovery, detailed place introductions, personal itineraries, expense tracking, and optional AI itinerary suggestions. Interactive maps use MapLibre GL JS and Stadia Maps.
 
-## 启动
+## Run locally
 
-先启动 MySQL 和 backend，再在本目录运行 `npm.cmd install`、`npm.cmd run dev`。Vite 将 `/api` 代理到 `127.0.0.1:3001`，只启动前端无法登录或保存账号数据。生产构建：`npm.cmd run build`；生产环境还需为 `/api` 配置同源反向代理。
+Start MySQL and the backend first. In a separate terminal, run the following commands from `frontend/`:
 
-## 功能入口
+```powershell
+npm.cmd ci
+npm.cmd run dev
+```
 
-- **Explore**：名称/地区搜索、分类与地区组合筛选、每页 6 个景点；点击图片、名称或 Read more 进入完整景点介绍，返回保留筛选和页码；收藏、加入行程、评分与评论。每人每个景点一条评价，可更新和删除。
-- **My trips**：创建、编辑、切换、删除行程；每日安排、时间、交通方式与顺序；Budget 支出分类、总计及分类占比。保存后统计从数据库重新读取。
-- **Travel together**：所有者邀请已注册邮箱，对方在 My trips 接受后获得只读或编辑权限。所有者可调整、撤回权限，协作者不能删除行程或管理成员。
-- **Saved**：收藏、备注、加入行程。
-- **Admin**：仅管理员显示，管理景点/分类、查看数量统计。已有行程、收藏或评价引用的景点不能直接删除。
+Open the Vite address printed in the terminal, normally `http://127.0.0.1:5173/`. Vite proxies `/api` requests to `127.0.0.1:3001`. Account sign-in and database persistence require the backend as well as the frontend.
 
-账号模式下，行程、预算、收藏修改后点击顶部 **Save changes**；评价、协作、管理员操作和已去地点即时保存。并发修改会报告版本冲突，避免静默覆盖。
+Build the production frontend with:
 
-游客行程仅供只读预览。点击任何创建行程入口会先打开登录／注册窗口，成功后继续创建；加入行程、编辑及保存也要求登录。游客收藏和已去地点保存在 localStorage 的 `tripchoice-demo-v1`，登录后读取账号数据库数据，不自动导入游客数据。这些交互改动沿用现有表和接口，没有新增表或更改表结构。令牌保存在当前标签页 sessionStorage，8 小时过期。
+```powershell
+npm.cmd run build
+```
 
-主要模块：Explore.jsx、Reviews.jsx、BudgetPanel.jsx、Collaboration.jsx、Admin.jsx；新增样式 features.css。地图和图片需要外部网络。邀请是站内邀请，不发送邮件；协作通过保存和 Reload 同步，未实现实时推送。
+A production deployment also needs a same-origin reverse proxy for `/api`. See the root README for database initialization and backend setup. Map configuration is documented in `.env.example`; any browser-visible Stadia key should be restricted to the application domains.
 
-## 个人资料与行程导出
+## Main screens
 
-登录后点击账号栏 My profile 修改显示名称，Save profile 即时写入 MySQL，无需点击行程的 Save changes。邮箱只读。
+- **Explore:** Search by name or district, combine category and district filters, and browse six attractions per page. Click a photograph, place name, or **Read more** to open a dedicated introduction page. Returning preserves the list filters and page number. Users can save places, add stops to an itinerary, and read ratings and paginated reviews. Each signed-in user can create, update, or remove one review per attraction.
+- **My trips:** Create, edit, switch between, and delete trips. Arrange daily stops, arrival times, transport modes, and visit order. The Budget tab tracks planned and actual expenses and summarizes spending by category.
+- **Travel together:** Owners invite already registered users by email. Recipients accept invitations in My trips to receive viewer or editor access. Owners can change or revoke permissions. Collaborators cannot manage members or delete the trip.
+- **Saved:** Keep favourite places and personal notes, open their introductions, and add them to an itinerary.
+- **Admin:** Administrators can manage attractions and categories and view record counts. The backend prevents deletion of attractions referenced by itineraries, favourites, or reviews.
 
-My trips 中当前行程标题旁点击 Export / Print：预览所有日期的安排、交通方式、备注和预算明细；Download HTML 下载无外部依赖的行程文件；Print / Save PDF 调用浏览器打印，选择另存为 PDF。导出包含当前页面的草稿并标记，不会自动保存账号数据。只读协作者也可以导出已加载的共享行程。导出不包含交互地图。
+## Accounts, persistence, and guest browsing
+
+Guest itineraries are read-only previews. Any trip creation entry point opens the sign-in or registration window first, then resumes creation after successful authentication. Adding itinerary stops, editing trips, and synchronizing trip records also require sign-in.
+
+For signed-in accounts, use the top **Save changes** button after editing itineraries, budgets, or favourites. Reviews, collaboration actions, catalogue administration, profile changes, and visited destinations are saved through their own actions. Version conflicts are reported instead of silently overwriting another edit. Use **Reload** to retrieve account records again; unsaved edits require confirmation before being discarded.
+
+Guest favourites and visited places are stored under `tripchoice-demo-v1` in browser local storage. Signing in loads the account's database records without automatically importing guest data. The session token is held in the current tab's session storage and expires after eight hours.
+
+## Profile and trip export
+
+After signing in, select **My profile** in the account bar to update the display name. **Save profile** writes the change directly to MySQL. The email address is read-only.
+
+In My trips, select **Export / Print** next to the current trip title. The preview includes all itinerary days, arrival times, transport options, notes, and expenses. **Download HTML** produces an itinerary file without external dependencies. **Print / Save PDF** opens the browser print dialog. The export includes the currently loaded draft and labels unsaved changes; exporting does not itself save account records. View-only collaborators can export a loaded shared trip. Interactive maps are not included in exports.
+
+## Travel assistant
+
+The optional sidebar uses DeepSeek through the backend. A signed-in user can ask for advice and review structured itinerary proposals. Chatting alone does not modify saved trips. Choose a start date and select **Agree & save itinerary** to create a new persistent trip while keeping existing trips.
+
+Messages remain in browser memory for the current account and are cleared when the account changes. The optional **Share current itinerary and budget with DeepSeek** checkbox sends a bounded snapshot of visible stops and the total budget; account details and private notes are excluded. Provider credentials remain on the backend.
+
+## Modules and verification
+
+The main modules include `Home.jsx`, `Explore.jsx`, `PlaceDetails.jsx`, `Reviews.jsx`, `TripList.jsx`, `BudgetPanel.jsx`, `Collaboration.jsx`, `Admin.jsx`, and `TravelAssistant.jsx`. Shared styles are in the CSS files under `src/`.
+
+Run the trip state checks from `frontend/`:
+
+```powershell
+node --test src/tripState.test.js
+```
+
+Backend checks also verify the frontend data adapter's save-and-reload flow against MySQL; see `../backend/README.md`.
+
+Maps, location lookup, remote photographs, and AI responses depend on external services. Invitations are delivered inside the application rather than by email. Collaboration synchronizes through saving and reloading; live push synchronization is not implemented.
