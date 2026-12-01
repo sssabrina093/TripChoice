@@ -1,0 +1,221 @@
+:root {
+    --accent: #0f7f8b;
+    background: #f4f8f9
+}
+
+.plannerHead {
+    height: 64px;
+    gap: 45px;
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 2
+}
+
+.plannerHead b {
+    font-size: 23px;
+    letter-spacing: -1px;
+    color: #0f7f8b
+}
+
+.plannerHead nav {
+    gap: 12px
+}
+
+main {
+    max-width: 1440px;
+    padding-top: 32px
+}
+
+.trip-heading {
+    background: #e8f2f4;
+    padding: 24px 30px;
+    border-radius: 14px
+}
+
+.trip-heading .subtitle {
+    margin: 0
+}
+
+.trip-layout {
+    grid-template-columns: minmax(310px, 1fr) minmax(350px, 1.15fr);
+    gap: 24px
+}
+
+.mapPanel {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    position: sticky;
+    top: 80px;
+    align-self: start
+}
+
+.mapPanel h2,
+.mapKeys {
+    padding: 12px 18px;
+    margin: 0
+}
+
+.mapPanel small {
+    font-size: 12px;
+    color: #727979;
+    margin-left: 6px
+}
+
+.mapPanel iframe {
+    border: 0;
+    width: 100%;
+    height: clamp(300px, 44vh, 590px);
+    background: #e3ede7
+}
+
+.mapKeys button[aria-pressed=true],
+.number,
+.filters .selected {
+    background: #dcecf0;
+    color: #0c6670
+}
+
+.itinerary {
+    background: #fff;
+    border-left: 4px solid #0f7f8b
+}
+
+.day-tabs {
+    margin: 20px 0
+}
+
+.add-place {
+    color: var(--accent)
+}
+
+@media(max-width:800px) {
+    .trip-layout {
+        grid-template-columns: 1fr
+    }
+
+    .plannerHead {
+        gap: 10px
+    }
+
+    .plannerHead nav {
+        gap: 0
+    }
+
+    .plannerHead nav button {
+        padding: 8px
+    }
+
+    .trip-heading {
+        padding: 16px
+    }
+
+    .mapPanel {
+        position: static
+    }
+}
+
+.scenic-guides {
+    gap: clamp(18px, 2vw, 32px)
+}
+
+.scenic-guides .card {
+    border: 0;
+    background: white;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column
+}
+
+.scenic-guides .photo {
+    height: auto;
+    aspect-ratio: 3/2;
+    border-radius: 10px;
+    overflow: hidden
+}
+
+.scenic-guides .photo img {
+    display: block;
+    object-fit: cover
+}
+
+.scenic-guides .photo button {
+    color: white;
+    background: #14222bb5
+}
+
+.scenic-guides .card-body {
+    padding: clamp(20px, 2vw, 28px);
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 10px
+}
+
+.scenic-guides .card-body select {
+    margin-top: auto;
+    width: 100%;
+    min-width: 0;
+}
+
+.scenic-guides .photo {
+    flex-shrink: 0;
+}
+
+.scenic-guides .card-body h2 {
+    margin: 4px 0;
+    font-size: 21px
+}
+
+.scenic-guides .card-body p {
+    min-height: 0;
+    color: #59636b
+}
+
+.scenic-banner {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 210px;
+    background: #273d4a;
+    color: white
+}
+
+.scenic-banner .trip-cover {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 54%
+}
+
+.scenic-banner:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #132430cf, transparent 80%);
+    z-index: -1
+}
+
+.scenic-banner .subtitle,
+.cover-credit {
+    color: white
+}
+
+.cover-credit {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 11px;
+    text-decoration: underline
+}
+
+.scenic-banner>.muted {
+    align-self: flex-start;
+    background: #1528329e;
+    border-radius: 16px;
+    color: white;
+    padding: 5px 11px
+}

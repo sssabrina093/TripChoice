@@ -1,0 +1,56 @@
+.adminCatalog .adminIntro { margin-top:-12px; color:var(--muted); }
+.adminCatalog .adminStats { grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; }
+.adminCatalog .adminStats article { padding:18px; gap:8px; }
+.adminCatalog .adminStats span { font-size:14px; }
+.adminCatalog .adminStats strong { font-size:28px; }
+.adminCatalog .adminTabs { display:flex; gap:28px; border-bottom:1px solid var(--line,#dde4df); margin:32px 0 24px; }
+.adminCatalog .adminTabs button { padding:12px 0; border-radius:0; border-bottom:2px solid transparent; font-weight:600; }
+.adminCatalog .adminTabs button[aria-selected=true] { border-bottom-color:var(--accent,#28513f); color:var(--accent,#28513f); }
+.adminCatalog .adminTabs span { margin-left:8px; color:var(--muted); font-size:13px; font-weight:400; }
+.adminCatalog .section-line { margin:24px 0; }
+.adminCatalog .section-line h2 { font-size:25px; }
+.adminCatalog .adminAdd,.adminCatalog .adminCardActions button { padding:10px 16px; border:1px solid var(--line,#dde4df); border-radius:6px; background:white; color:var(--accent,#28513f); font-size:15px; }
+.adminCatalog .adminAdd { background:var(--accent,#28513f); color:white; }
+.adminCatalog .adminCards { align-items:start; gap:24px; }
+.adminCatalog .adminPlace { min-width:0; overflow:hidden; background:white; }
+.adminCatalog .adminPlace .photo { height:220px; aspect-ratio:auto; margin:0; }
+.adminCatalog .adminPlace .photo img { display:block; width:100%; height:100%; object-fit:cover; }
+.adminCatalog .adminPlace .card-body { padding:22px; min-height:285px; display:flex; flex-direction:column; gap:0; }
+.adminCatalog .adminPlace .card-body h2 { font-size:23px; line-height:1.3; margin:8px 0 12px; overflow-wrap:anywhere; }
+.adminCatalog .adminPlace .card-body small { color:var(--muted); }
+.adminCatalog .adminTags { display:flex; flex-wrap:wrap; gap:6px; }
+.adminCatalog .adminTags span { font-size:12px; padding:3px 8px; background:#f0f4f1; color:#486052; border-radius:4px; }
+.adminCatalog .adminPlace .adminDescription { margin:14px 0 20px; line-height:1.6; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; overflow-wrap:anywhere; }
+.adminCatalog .adminCardActions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:8px; border-top:1px solid var(--line,#dde4df); padding-top:16px; margin-top:auto; }
+.adminCatalog .adminCardActions .adminDelete { color:#8a4e43; border-color:transparent; }
+.adminCatalog .adminCardActions .adminSave { background:var(--accent,#28513f); border-color:var(--accent,#28513f); color:white; }
+.adminCatalog .isEditing { border-color:#547963; box-shadow:0 0 0 1px #547963; }
+.adminCatalog .adminPlaceForm { padding:22px; }
+.adminCatalog .adminPlaceForm fieldset { padding:0; margin:0; border:0; min-width:0; }
+.adminCatalog .adminEditingLabel { display:block; font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:var(--accent,#28513f); margin-bottom:18px; }
+.adminCatalog .adminPlaceForm label { display:flex; flex-direction:column; gap:6px; margin-bottom:16px; font-size:13px; font-weight:600; }
+.adminCatalog .adminPlaceForm input,.adminCatalog .adminPlaceForm select,.adminCatalog .adminPlaceForm textarea { width:100%; box-sizing:border-box; min-width:0; padding:10px 12px; border:1px solid #cad6ce; border-radius:6px; background:white; color:#263d32; font:inherit; font-size:15px; font-weight:400; }
+.adminCatalog .adminPlaceForm textarea { resize:vertical; min-height:110px; line-height:1.6; }
+.adminCatalog .adminPlaceForm :is(input,select,textarea):focus { outline:2px solid #547963; outline-offset:2px; }
+.adminCatalog .adminCategoryChoices legend { font-size:13px; font-weight:600; margin-bottom:10px; }
+.adminCatalog .adminCategoryChoices>div { display:flex; flex-wrap:wrap; gap:8px; }
+.adminCatalog .adminCategoryChoices label { flex-direction:row; align-items:center; font-weight:400; margin:0; padding:7px 9px; border:1px solid #e0e7e2; border-radius:5px; }
+.adminCatalog .adminCategoryChoices input { width:16px; height:16px; margin:0; accent-color:#28513f; }
+.adminCatalog .adminPlaceDetails { margin:20px 0; border-top:1px solid #e0e7e2; padding-top:16px; }
+.adminCatalog .adminPlaceDetails summary { font-size:14px; cursor:pointer; font-weight:600; margin-bottom:16px; }
+.adminCatalog .adminCoordinates { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.adminCatalog .adminResultCount { color:var(--muted); font-size:14px; margin:20px 0; }
+.adminCatalog .adminNotice,.adminCatalog .adminEditHint { background:#f0f5f1; padding:12px 16px; border-radius:6px; font-size:14px; }
+.adminCatalog .categoryManager article { background:white; }
+.adminCatalog .categoryManager .adminCategoryEditor { padding:0; }
+.adminCatalog .categoryManager p { color:var(--muted); font-size:14px; }
+@media(max-width:950px) {
+ .adminCatalog .adminStats { grid-template-columns:repeat(3,minmax(0,1fr)); }
+ .adminCatalog .adminCards { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:600px) {
+ .adminCatalog .adminCards { grid-template-columns:1fr; }
+ .adminCatalog .adminStats article { padding:12px; }
+ .adminCatalog .adminStats span { font-size:12px; }
+ .adminCatalog .adminPlaceForm,.adminCatalog .adminPlace .card-body { padding:20px; }
+}

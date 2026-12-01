@@ -1,0 +1,101 @@
+[
+  {
+    "name": "Victoria Peak",
+    "district": "Central and Western",
+    "category": "Attractions",
+    "description": "Look across the harbour and skyline from Hong Kong Island’s famous hill.",
+    "latitude": 22.27555556,
+    "longitude": 114.14388889,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/High_West_and_Victoria_Peak_from_Victoria_Gap_%28crop1%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image_source_url": "https://en.wikipedia.org/wiki/Victoria_Peak",
+    "metadata_source": "https://en.wikipedia.org/api/rest_v1/page/summary/Victoria_Peak"
+  },
+  {
+    "name": "Chi Lin Nunnery",
+    "district": "Wong Tai Sin",
+    "category": "Attractions",
+    "description": "Explore timber temple halls and tranquil lotus courtyards in Diamond Hill.",
+    "latitude": 22.340725,
+    "longitude": 114.20521389,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Chi_Lin_Nunnery_%282037672635%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image_source_url": "https://en.wikipedia.org/wiki/Chi_Lin_Nunnery",
+    "metadata_source": "https://en.wikipedia.org/api/rest_v1/page/summary/Chi_Lin_Nunnery"
+  },
+  {
+    "name": "Nan Lian Garden",
+    "district": "Wong Tai Sin",
+    "category": "Parks",
+    "description": "Follow landscaped paths past ponds, rocks and a golden pavilion.",
+    "latitude": 22.339093,
+    "longitude": 114.204774,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Nan_Lian_Garden_Overview_201807.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image_source_url": "https://en.wikipedia.org/wiki/Nan_Lian_Garden",
+    "metadata_source": "https://en.wikipedia.org/api/rest_v1/page/summary/Nan_Lian_Garden"
+  },
+  {
+    "name": "Kowloon Park",
+    "district": "Yau Tsim Mong",
+    "category": "Parks",
+    "description": "Take a green break from Tsim Sha Tsui among gardens and shaded paths.",
+    "latitude": 22.30143,
+    "longitude": 114.16986,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/66/2013-08-06_06-44-02_Wikimania.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image_source_url": "https://en.wikipedia.org/wiki/Kowloon_Park",
+    "metadata_source": "https://en.wikipedia.org/api/rest_v1/page/summary/Kowloon_Park"
+  },
+  {
+    "name": "Hong Kong Maritime Museum",
+    "district": "Central and Western",
+    "category": "Museums",
+    "description": "Explore maritime heritage beside the Central waterfront.",
+    "latitude": 22.28638889,
+    "longitude": 114.16194444,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Hong_Kong_Maritime_Museum_2014-2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image_source_url": "https://en.wikipedia.org/wiki/Hong_Kong_Maritime_Museum",
+    "metadata_source": "https://en.wikipedia.org/api/rest_v1/page/summary/Hong_Kong_Maritime_Museum"
+  },
+  {
+    "name": "The Big Buddha (Hong Kong)",
+    "district": "Islands",
+    "category": "Attractions",
+    "description": "Visit the large bronze Buddha above Ngong Ping on Lantau Island.",
+    "latitude": 22.254106,
+    "longitude": 113.905144,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Tian_Tan_Buddha_2023081302.jpg/3840px-Tian_Tan_Buddha_2023081302.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_source_url": "https://en.wikipedia.org/wiki/The_Big_Buddha_(Hong_Kong)",
+    "metadata_source": "https://en.wikipedia.org/api/rest_v1/page/summary/Tian_Tan_Buddha"
+  },
+  {
+    "name": "Po Lin Monastery",
+    "district": "Islands",
+    "category": "Attractions",
+    "description": "Discover monastery halls and mountain scenery on the Ngong Ping plateau.",
+    "latitude": 22.25551,
+    "longitude": 113.90789,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Po_Lin_Monastery_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image_source_url": "https://en.wikipedia.org/wiki/Po_Lin_Monastery",
+    "metadata_source": "https://en.wikipedia.org/api/rest_v1/page/summary/Po_Lin_Monastery"
+  },
+  {
+    "name": "Hong Kong Wetland Park",
+    "district": "Yuen Long",
+    "category": "Parks",
+    "description": "Explore wetland habitats along boardwalks and nature trails.",
+    "latitude": 22.46865,
+    "longitude": 114.00514,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Hong_Kong_Wetland_Park_overview1_201612.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image_source_url": "https://en.wikipedia.org/wiki/Hong_Kong_Wetland_Park",
+    "metadata_source": "https://en.wikipedia.org/api/rest_v1/page/summary/Hong_Kong_Wetland_Park"
+  },
+  {
+    "name": "Man Mo temples in Hong Kong",
+    "district": "Central and Western",
+    "category": "Attractions",
+    "description": "Visit a historic temple on Hollywood Road in Sheung Wan.",
+    "latitude": 22.283982,
+    "longitude": 114.150239,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Man_Mo_Temple%2C_1847-62%2C_Sheung_Wan%2C_Hong_Kong_%2817%29_%2832748033042%29.jpg/3840px-Man_Mo_Temple%2C_1847-62%2C_Sheung_Wan%2C_Hong_Kong_%2817%29_%2832748033042%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_source_url": "https://en.wikipedia.org/wiki/Man_Mo_temples_in_Hong_Kong",
+    "metadata_source": "https://en.wikipedia.org/api/rest_v1/page/summary/Man_Mo_Temple"
+  }
+]

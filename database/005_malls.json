@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Harbour City",
+    "district": "Yau Tsim Mong",
+    "category": "Shopping Malls",
+    "description": "Explore shopping and dining along the Tsim Sha Tsui waterfront on Canton Road.",
+    "latitude": 22.2975,
+    "longitude": 114.16861111,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Harbour_City_Overview_2011.jpg/960px-Harbour_City_Overview_2011.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Harbour_City_Overview_2011.jpg",
+    "metadata_source": "https://en.wikipedia.org/api/rest_v1/page/summary/Harbour_City_(Hong_Kong)",
+    "official_source": "https://www.harbourcity.com.hk/en/explore-hc/about/our-story/"
+  },
+  {
+    "name": "K11 MUSEA",
+    "district": "Yau Tsim Mong",
+    "category": "Shopping Malls",
+    "description": "Discover shops, dining and art-inspired spaces at Victoria Dockside, 18 Salisbury Road.",
+    "latitude": 22.29496389,
+    "longitude": 114.17543333,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Victoria_Dockside_202007.jpg/960px-Victoria_Dockside_202007.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Victoria_Dockside_202007.jpg",
+    "metadata_source": "https://en.wikipedia.org/api/rest_v1/page/summary/K11_Musea",
+    "official_source": "https://www.k11musea.com/visit"
+  },
+  {
+    "name": "Pacific Place",
+    "district": "Central and Western",
+    "category": "Shopping Malls",
+    "description": "Browse shops and restaurants at 88 Queensway, above Admiralty MTR station.",
+    "latitude": 22.27726944,
+    "longitude": 114.16493056,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/HK_Pacific_Place_201207.jpg/960px-HK_Pacific_Place_201207.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:HK_Pacific_Place_201207.jpg",
+    "metadata_source": "https://en.wikipedia.org/api/rest_v1/page/summary/Pacific_Place_(Hong_Kong)",
+    "official_source": "https://www.pacificplace.com.hk/en/locationandparking"
+  },
+  {
+    "name": "Times Square",
+    "district": "Wan Chai",
+    "category": "Shopping Malls",
+    "description": "Visit the shopping complex at 1 Matheson Street in Causeway Bay.",
+    "latitude": 22.27833333,
+    "longitude": 114.18222222,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Times_Square%2C_Hong_Kong.jpg/960px-Times_Square%2C_Hong_Kong.jpg",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Times_Square,_Hong_Kong.jpg",
+    "metadata_source": "https://en.wikipedia.org/api/rest_v1/page/summary/Times_Square_(Hong_Kong)",
+    "official_source": "https://timessquare.com.hk/contact-us/"
+  },
+  {
+    "name": "Cityplaza",
+    "district": "Eastern",
+    "category": "Shopping Malls",
+    "description": "Shop and dine at 18 Taikoo Shing Road, with a cinema and indoor ice rink.",
+    "latitude": 22.28583333,
+    "longitude": 114.21777778,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Cityplaza_Phase_1_Atrium_201401.jpg/960px-Cityplaza_Phase_1_Atrium_201401.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Cityplaza_Phase_1_Atrium_201401.jpg",
+    "metadata_source": "https://en.wikipedia.org/api/rest_v1/page/summary/Cityplaza",
+    "official_source": "https://www.cityplaza.com/en/about-cityplaza/intro-contact-us"
+  },
+  {
+    "name": "Festival Walk",
+    "district": "Sham Shui Po",
+    "category": "Shopping Malls",
+    "description": "Explore the shopping mall at 80 Tat Chee Avenue in Kowloon Tong.",
+    "latitude": 22.3372,
+    "longitude": 114.17469167,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/HK_Festival_Walk_2009.jpg/960px-HK_Festival_Walk_2009.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:HK_Festival_Walk_2009.jpg",
+    "metadata_source": "https://en.wikipedia.org/api/rest_v1/page/summary/Festival_Walk",
+    "official_source": "https://www.festivalwalk.com.hk/en/contact-us"
+  }
+]

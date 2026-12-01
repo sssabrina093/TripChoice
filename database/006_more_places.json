@@ -1,0 +1,555 @@
+[
+  {
+    "name": "Ocean Park Hong Kong",
+    "district": "Southern",
+    "categories": [
+      "Attractions",
+      "Theme Parks"
+    ],
+    "description": "Explore a hillside theme park with marine exhibits and rides on Hong Kong Island.",
+    "latitude": 22.245861111111,
+    "longitude": 114.17591666667,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Ocean_Park_Hong_Kong.jpg/960px-Ocean_Park_Hong_Kong.jpg",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Ocean_Park_Hong_Kong.jpg",
+    "metadata_source": "https://en.wikipedia.org/wiki/Ocean_Park_Hong_Kong",
+    "source_page": "https://en.wikipedia.org/wiki/Ocean_Park_Hong_Kong",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "name": "Hong Kong Disneyland",
+    "district": "Islands",
+    "categories": [
+      "Attractions",
+      "Theme Parks"
+    ],
+    "description": "Spend a day exploring themed lands and attractions at Penny’s Bay on Lantau Island.",
+    "latitude": 22.31333333,
+    "longitude": 114.04333333,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Hong_Kong_Disneyland_Castle.jpg/960px-Hong_Kong_Disneyland_Castle.jpg",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Disneyland_Castle.jpg",
+    "metadata_source": "https://en.wikipedia.org/wiki/Hong_Kong_Disneyland",
+    "source_page": "https://en.wikipedia.org/wiki/Hong_Kong_Disneyland",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "name": "M+",
+    "district": "Yau Tsim Mong",
+    "categories": [
+      "Museums"
+    ],
+    "description": "Discover visual art, design and moving-image culture in the West Kowloon Cultural District.",
+    "latitude": 22.300958,
+    "longitude": 114.159645,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/WKCD_M%2B%2C_2021.11.jpg/960px-WKCD_M%2B%2C_2021.11.jpg",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:WKCD_M%2B%2C_2021.11.jpg",
+    "metadata_source": "https://en.wikipedia.org/wiki/M%2B",
+    "source_page": "https://en.wikipedia.org/wiki/M%2B",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "name": "Hong Kong Palace Museum",
+    "district": "Yau Tsim Mong",
+    "categories": [
+      "Museums"
+    ],
+    "description": "Explore Chinese art and cultural collections beside the West Kowloon waterfront.",
+    "latitude": 22.3021,
+    "longitude": 114.1556,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Hong_Kong_Palace_Museum_2022.jpg/960px-Hong_Kong_Palace_Museum_2022.jpg",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Palace_Museum_2022.jpg",
+    "metadata_source": "https://en.wikipedia.org/wiki/Hong_Kong_Palace_Museum",
+    "source_page": "https://en.wikipedia.org/wiki/Hong_Kong_Palace_Museum",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "name": "Tai Kwun",
+    "district": "Central and Western",
+    "categories": [
+      "Attractions",
+      "Heritage"
+    ],
+    "description": "Explore heritage buildings, courtyards and art spaces in the former Central Police Station compound.",
+    "latitude": 22.281262,
+    "longitude": 114.154045,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Tai_Kwun_Parade_Ground_201806.jpg/960px-Tai_Kwun_Parade_Ground_201806.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Tai_Kwun_Parade_Ground_201806.jpg",
+    "metadata_source": "https://en.wikipedia.org/wiki/Tai_Kwun",
+    "source_page": "https://en.wikipedia.org/wiki/Tai_Kwun",
+    "verified_on": "2026-11-30",
+    "image_license": "CC BY-SA 4.0",
+    "image_author": "Wpcpey"
+  },
+  {
+    "name": "PMQ",
+    "district": "Central and Western",
+    "categories": [
+      "Attractions",
+      "Heritage"
+    ],
+    "description": "Browse design studios and creative shops in a restored former police married quarters building.",
+    "latitude": 22.283354,
+    "longitude": 114.151862,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/PMQ_Overview_201510.jpg/960px-PMQ_Overview_201510.jpg",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:PMQ_Overview_201510.jpg",
+    "metadata_source": "https://en.wikipedia.org/wiki/PMQ_(Hong_Kong)",
+    "source_page": "https://en.wikipedia.org/wiki/PMQ_(Hong_Kong)",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "name": "Stanley Market",
+    "district": "Southern",
+    "categories": [
+      "Attractions",
+      "Markets"
+    ],
+    "description": "Browse market lanes and continue to the nearby Stanley waterfront.",
+    "latitude": 22.2188,
+    "longitude": 114.212,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Stanley_Market_View1_201007.jpg/960px-Stanley_Market_View1_201007.jpg",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Stanley_Market_View1_201007.jpg",
+    "metadata_source": "https://en.wikipedia.org/wiki/Stanley_Market",
+    "source_page": "https://en.wikipedia.org/wiki/Stanley_Market",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "name": "Repulse Bay",
+    "district": "Southern",
+    "categories": [
+      "Attractions",
+      "Beaches"
+    ],
+    "description": "Enjoy a sandy bay and a coastal stroll on the south side of Hong Kong Island.",
+    "latitude": 22.23055556,
+    "longitude": 114.18611111,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/View_of_Repulse_Bay_from_Sir_Cecil%27s_Ride.jpg/960px-View_of_Repulse_Bay_from_Sir_Cecil%27s_Ride.jpg",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:View_of_Repulse_Bay_from_Sir_Cecil%27s_Ride.jpg",
+    "metadata_source": "https://en.wikipedia.org/wiki/Repulse_Bay",
+    "source_page": "https://en.wikipedia.org/wiki/Repulse_Bay",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "name": "Shek O",
+    "district": "Southern",
+    "categories": [
+      "Attractions",
+      "Beaches"
+    ],
+    "description": "Explore a seaside village and sandy beach on the southeastern coast of Hong Kong Island.",
+    "latitude": 22.230555555556,
+    "longitude": 114.25194444444,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/DragonBack1.jpg/960px-DragonBack1.jpg",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:DragonBack1.jpg",
+    "metadata_source": "https://en.wikipedia.org/wiki/Shek_O",
+    "source_page": "https://en.wikipedia.org/wiki/Shek_O",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "name": "Dragon’s Back",
+    "district": "Southern",
+    "categories": [
+      "Attractions",
+      "Hiking"
+    ],
+    "description": "Walk a ridge trail with coastal views above southeastern Hong Kong Island.",
+    "latitude": 22.23571389,
+    "longitude": 114.24370278,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/%E9%BE%99%E8%84%8A%E5%BE%84%E8%B5%B7%E7%82%B9_-_Starting_Point_of_Dragon%27s_Back_Trail_-_2015.01_-_panoramio.jpg/960px-%E9%BE%99%E8%84%8A%E5%BE%84%E8%B5%B7%E7%82%B9_-_Starting_Point_of_Dragon%27s_Back_Trail_-_2015.01_-_panoramio.jpg",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:%E9%BE%99%E8%84%8A%E5%BE%84%E8%B5%B7%E7%82%B9_-_Starting_Point_of_Dragon%27s_Back_Trail_-_2015.01_-_panoramio.jpg",
+    "metadata_source": "https://en.wikipedia.org/wiki/Dragon%27s_Back",
+    "source_page": "https://en.wikipedia.org/wiki/Dragon%27s_Back",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "name": "Tai O",
+    "district": "Islands",
+    "categories": [
+      "Attractions",
+      "Heritage"
+    ],
+    "description": "Explore the lanes, waterways and stilt-house scenery of a fishing village on western Lantau Island.",
+    "latitude": 22.2544,
+    "longitude": 113.864,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/1_tai_o_hong_kong_2013.jpg/960px-1_tai_o_hong_kong_2013.jpg",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:1_tai_o_hong_kong_2013.jpg",
+    "metadata_source": "https://en.wikipedia.org/wiki/Tai_O",
+    "source_page": "https://en.wikipedia.org/wiki/Tai_O",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "name": "Cheung Chau",
+    "district": "Islands",
+    "categories": [
+      "Attractions",
+      "Islands"
+    ],
+    "description": "Discover harbourfront lanes, village temples and coastal walks on this outlying island.",
+    "latitude": 22.210556,
+    "longitude": 114.028889,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Blick_%C3%BCber_Cheung_Chau.JPG/960px-Blick_%C3%BCber_Cheung_Chau.JPG",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Blick_%C3%BCber_Cheung_Chau.JPG",
+    "metadata_source": "https://en.wikipedia.org/wiki/Cheung_Chau",
+    "source_page": "https://en.wikipedia.org/wiki/Cheung_Chau",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "name": "Lamma Island",
+    "district": "Islands",
+    "categories": [
+      "Attractions",
+      "Islands"
+    ],
+    "description": "Plan an island day around village lanes, coastal paths and seaside scenery.",
+    "latitude": 22.2,
+    "longitude": 114.11666666667,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/1_lamma_island_panorama_2011.jpg/960px-1_lamma_island_panorama_2011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:1_lamma_island_panorama_2011.jpg",
+    "metadata_source": "https://en.wikipedia.org/wiki/Lamma_Island",
+    "source_page": "https://en.wikipedia.org/wiki/Lamma_Island",
+    "verified_on": "2026-11-30",
+    "image_license": "CC BY-SA 4.0",
+    "image_author": "chensiyuan"
+  },
+  {
+    "name": "Ngong Ping 360",
+    "district": "Islands",
+    "categories": [
+      "Attractions"
+    ],
+    "description": "Take in Lantau scenery along the cable-car route between Tung Chung and Ngong Ping.",
+    "latitude": 22.2565,
+    "longitude": 113.902,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Ngong_Ping_360_Cable_Car_and_HKG_2021-09.jpg/960px-Ngong_Ping_360_Cable_Car_and_HKG_2021-09.jpg",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Ngong_Ping_360_Cable_Car_and_HKG_2021-09.jpg",
+    "metadata_source": "https://en.wikipedia.org/wiki/Ngong_Ping_360",
+    "source_page": "https://en.wikipedia.org/wiki/Ngong_Ping_360",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "name": "Ten Thousand Buddhas Monastery",
+    "district": "Sha Tin",
+    "categories": [
+      "Attractions",
+      "Heritage"
+    ],
+    "description": "Climb a hillside path lined with Buddhist statues to a monastery complex in Sha Tin.",
+    "latitude": 22.3875,
+    "longitude": 114.18472222222222,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Pagoda_view.jpg/960px-Pagoda_view.jpg",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Pagoda_view.jpg",
+    "metadata_source": "https://en.wikipedia.org/wiki/Ten_Thousand_Buddhas_Monastery",
+    "source_page": "https://en.wikipedia.org/wiki/Ten_Thousand_Buddhas_Monastery",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "name": "Hong Kong Heritage Museum",
+    "district": "Sha Tin",
+    "categories": [
+      "Museums"
+    ],
+    "description": "Explore art, history and cultural heritage in a museum near the Shing Mun River.",
+    "latitude": 22.37712231,
+    "longitude": 114.185405,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Hong_Kong_Heritage_Museum_201305.jpg/960px-Hong_Kong_Heritage_Museum_201305.jpg",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Heritage_Museum_201305.jpg",
+    "metadata_source": "https://en.wikipedia.org/wiki/Hong_Kong_Heritage_Museum",
+    "source_page": "https://en.wikipedia.org/wiki/Hong_Kong_Heritage_Museum",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "name": "Hong Kong Railway Museum",
+    "district": "Tai Po",
+    "categories": [
+      "Museums",
+      "Heritage"
+    ],
+    "description": "Discover railway history at the former Tai Po Market railway station.",
+    "latitude": 22.4483,
+    "longitude": 114.16373,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Hong_Kong_Railway_Museum_2026.jpg/960px-Hong_Kong_Railway_Museum_2026.jpg",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Railway_Museum_2026.jpg",
+    "metadata_source": "https://en.wikipedia.org/wiki/Hong_Kong_Railway_Museum",
+    "source_page": "https://en.wikipedia.org/wiki/Hong_Kong_Railway_Museum",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "name": "Tai Po Waterfront Park",
+    "district": "Tai Po",
+    "categories": [
+      "Parks"
+    ],
+    "description": "Enjoy open lawns, gardens and waterside paths beside Tolo Harbour.",
+    "latitude": 22.4524,
+    "longitude": 114.188,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Tai_Po_Waterfront_Park_Aerial_view_201707.jpg/960px-Tai_Po_Waterfront_Park_Aerial_view_201707.jpg",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Tai_Po_Waterfront_Park_Aerial_view_201707.jpg",
+    "metadata_source": "https://en.wikipedia.org/wiki/Tai_Po_Waterfront_Park",
+    "source_page": "https://en.wikipedia.org/wiki/Tai_Po_Waterfront_Park",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "name": "Kowloon Walled City Park",
+    "district": "Kowloon City",
+    "categories": [
+      "Parks",
+      "Heritage"
+    ],
+    "description": "Walk landscaped gardens and discover traces of the former Kowloon Walled City.",
+    "latitude": 22.33194444,
+    "longitude": 114.19,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Kowloon_Walled_City_Park_Overview_201807.jpg/960px-Kowloon_Walled_City_Park_Overview_201807.jpg",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Kowloon_Walled_City_Park_Overview_201807.jpg",
+    "metadata_source": "https://en.wikipedia.org/wiki/Kowloon_Walled_City_Park",
+    "source_page": "https://en.wikipedia.org/wiki/Kowloon_Walled_City_Park",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "name": "Victoria Park",
+    "district": "Wan Chai",
+    "categories": [
+      "Parks"
+    ],
+    "description": "Take a break among lawns, paths and recreation areas in Causeway Bay.",
+    "latitude": 22.28194444,
+    "longitude": 114.18805556,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Victoria_Park_0606.JPG/960px-Victoria_Park_0606.JPG",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Victoria_Park_0606.JPG",
+    "metadata_source": "https://en.wikipedia.org/wiki/Victoria_Park_(Hong_Kong)",
+    "source_page": "https://en.wikipedia.org/wiki/Victoria_Park_(Hong_Kong)",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "name": "Hong Kong Zoological and Botanical Gardens",
+    "district": "Central and Western",
+    "categories": [
+      "Parks"
+    ],
+    "description": "Explore historic gardens, plant collections and animal exhibits above Central.",
+    "latitude": 22.27777778,
+    "longitude": 114.15638889,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Hong_Kong_Zoological_and_Botanical_Gardens_Main_Gate.JPG/960px-Hong_Kong_Zoological_and_Botanical_Gardens_Main_Gate.JPG",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Zoological_and_Botanical_Gardens_Main_Gate.JPG",
+    "metadata_source": "https://en.wikipedia.org/wiki/Hong_Kong_Zoological_and_Botanical_Gardens",
+    "source_page": "https://en.wikipedia.org/wiki/Hong_Kong_Zoological_and_Botanical_Gardens",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "name": "Lion Rock",
+    "district": "Wong Tai Sin",
+    "categories": [
+      "Attractions",
+      "Hiking"
+    ],
+    "description": "Explore the rugged ridge above Kowloon; prepare for a demanding outdoor hike.",
+    "latitude": 22.3531,
+    "longitude": 114.187,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Lion_Rock_5.jpg/960px-Lion_Rock_5.jpg",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Lion_Rock_5.jpg",
+    "metadata_source": "https://en.wikipedia.org/wiki/Lion_Rock",
+    "source_page": "https://en.wikipedia.org/wiki/Lion_Rock",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "name": "Temple Street",
+    "district": "Yau Tsim Mong",
+    "categories": [
+      "Attractions",
+      "Markets"
+    ],
+    "description": "Explore a lively street known for market stalls and local food in Jordan and Yau Ma Tei.",
+    "latitude": 22.30589,
+    "longitude": 114.16987,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/GateOfTempleInHongKong.jpg/960px-GateOfTempleInHongKong.jpg",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:GateOfTempleInHongKong.jpg",
+    "metadata_source": "https://en.wikipedia.org/wiki/Temple_Street,_Hong_Kong",
+    "source_page": "https://en.wikipedia.org/wiki/Temple_Street,_Hong_Kong",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "name": "Ladies’ Market (Tung Choi Street)",
+    "district": "Yau Tsim Mong",
+    "categories": [
+      "Attractions",
+      "Markets"
+    ],
+    "description": "Browse the stalls of the Ladies’ Market along Tung Choi Street in Mong Kok.",
+    "latitude": 22.32125,
+    "longitude": 114.17016,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Tung_Choi_Street_201705.JPG/960px-Tung_Choi_Street_201705.JPG",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Tung_Choi_Street_201705.JPG",
+    "metadata_source": "https://en.wikipedia.org/wiki/Tung_Choi_Street",
+    "source_page": "https://en.wikipedia.org/wiki/Tung_Choi_Street",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "name": "Golden Bauhinia Square",
+    "district": "Wan Chai",
+    "categories": [
+      "Attractions"
+    ],
+    "description": "See the golden bauhinia sculpture beside the Wan Chai harbourfront.",
+    "latitude": 22.284266666666667,
+    "longitude": 114.17375833333334,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/GoldenBauhiniaSquare.jpg",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:GoldenBauhiniaSquare.jpg",
+    "metadata_source": "https://en.wikipedia.org/wiki/Golden_Bauhinia_Square",
+    "source_page": "https://en.wikipedia.org/wiki/Golden_Bauhinia_Square",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "name": "Blue House",
+    "district": "Wan Chai",
+    "categories": [
+      "Attractions",
+      "Heritage"
+    ],
+    "description": "Discover a distinctive historic tenement building and neighbourhood heritage in Wan Chai.",
+    "latitude": 22.2739,
+    "longitude": 114.174,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Blue_House%2C_Hong_Kong.jpg/960px-Blue_House%2C_Hong_Kong.jpg",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Blue_House%2C_Hong_Kong.jpg",
+    "metadata_source": "https://en.wikipedia.org/wiki/Blue_House_(Hong_Kong)",
+    "source_page": "https://en.wikipedia.org/wiki/Blue_House_(Hong_Kong)",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "name": "Ping Shan Heritage Trail",
+    "district": "Yuen Long",
+    "categories": [
+      "Attractions",
+      "Heritage"
+    ],
+    "description": "Follow a heritage route linking historic village buildings and monuments in Ping Shan.",
+    "latitude": 22.44481803277677,
+    "longitude": 114.00750875473024,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Ping_Shan_Tang_Clan_Gallery_12.JPG/960px-Ping_Shan_Tang_Clan_Gallery_12.JPG",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Ping_Shan_Tang_Clan_Gallery_12.JPG",
+    "metadata_source": "https://en.wikipedia.org/wiki/Ping_Shan_Heritage_Trail",
+    "source_page": "https://en.wikipedia.org/wiki/Ping_Shan_Heritage_Trail",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "name": "Tai Mei Tuk",
+    "district": "Tai Po",
+    "categories": [
+      "Attractions"
+    ],
+    "description": "Enjoy reservoir-side scenery and waterfront paths near Plover Cove.",
+    "latitude": 22.4703,
+    "longitude": 114.233,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Pat_Sin_Leng_and_Tai_Mei_Tuk.jpg/960px-Pat_Sin_Leng_and_Tai_Mei_Tuk.jpg",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Pat_Sin_Leng_and_Tai_Mei_Tuk.jpg",
+    "metadata_source": "https://en.wikipedia.org/wiki/Tai_Mei_Tuk",
+    "source_page": "https://en.wikipedia.org/wiki/Tai_Mei_Tuk",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "name": "Kadoorie Farm and Botanic Garden",
+    "district": "Tai Po",
+    "categories": [
+      "Parks"
+    ],
+    "description": "Explore hillside gardens and nature-conservation displays near Lam Tsuen.",
+    "latitude": 22.4335,
+    "longitude": 114.118,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Kadoorie_farm_lower_farm.jpg/960px-Kadoorie_farm_lower_farm.jpg",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Kadoorie_farm_lower_farm.jpg",
+    "metadata_source": "https://en.wikipedia.org/wiki/Kadoorie_Farm_and_Botanic_Garden",
+    "source_page": "https://en.wikipedia.org/wiki/Kadoorie_Farm_and_Botanic_Garden",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "name": "Hong Kong Space Museum",
+    "district": "Yau Tsim Mong",
+    "categories": [
+      "Museums"
+    ],
+    "description": "Explore astronomy and space science beneath the distinctive waterfront dome.",
+    "latitude": 22.2944,
+    "longitude": 114.172,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Hong_Kong_Space_Museum.jpg/960px-Hong_Kong_Space_Museum.jpg",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Space_Museum.jpg",
+    "metadata_source": "https://en.wikipedia.org/wiki/Hong_Kong_Space_Museum",
+    "source_page": "https://en.wikipedia.org/wiki/Hong_Kong_Space_Museum",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "name": "Hong Kong Science Museum",
+    "district": "Yau Tsim Mong",
+    "categories": [
+      "Museums"
+    ],
+    "description": "Discover science through exhibits in Tsim Sha Tsui East.",
+    "latitude": 22.30095,
+    "longitude": 114.17758,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/HKScienceMuseumview.jpg/960px-HKScienceMuseumview.jpg",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:HKScienceMuseumview.jpg",
+    "metadata_source": "https://en.wikipedia.org/wiki/Hong_Kong_Science_Museum",
+    "source_page": "https://en.wikipedia.org/wiki/Hong_Kong_Science_Museum",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "name": "Hong Kong Museum of History",
+    "district": "Yau Tsim Mong",
+    "categories": [
+      "Museums"
+    ],
+    "description": "Explore Hong Kong’s history through museum exhibitions in Tsim Sha Tsui East.",
+    "latitude": 22.30186,
+    "longitude": 114.17742,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/HongKongMuseumOfHistory.png/960px-HongKongMuseumOfHistory.png",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:HongKongMuseumOfHistory.png",
+    "metadata_source": "https://en.wikipedia.org/wiki/Hong_Kong_Museum_of_History",
+    "source_page": "https://en.wikipedia.org/wiki/Hong_Kong_Museum_of_History",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "name": "Dr Sun Yat-sen Museum",
+    "district": "Central and Western",
+    "categories": [
+      "Museums",
+      "Heritage"
+    ],
+    "description": "Explore the life and legacy of Sun Yat-sen in a historic building in Mid-Levels.",
+    "latitude": 22.282,
+    "longitude": 114.151,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Dr.SunYat-senMuseum.JPG/960px-Dr.SunYat-senMuseum.JPG",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Dr.SunYat-senMuseum.JPG",
+    "metadata_source": "https://en.wikipedia.org/wiki/Dr_Sun_Yat-sen_Museum",
+    "source_page": "https://en.wikipedia.org/wiki/Dr_Sun_Yat-sen_Museum",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "name": "Hong Kong Museum of Medical Sciences",
+    "district": "Central and Western",
+    "categories": [
+      "Museums",
+      "Heritage"
+    ],
+    "description": "Discover local medical history in a historic red-brick building in Sheung Wan.",
+    "latitude": 22.28345,
+    "longitude": 114.14862,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/HK_Med_Mus.jpg",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:HK_Med_Mus.jpg",
+    "metadata_source": "https://en.wikipedia.org/wiki/Hong_Kong_Museum_of_Medical_Sciences",
+    "source_page": "https://en.wikipedia.org/wiki/Hong_Kong_Museum_of_Medical_Sciences",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "name": "Hong Kong UNESCO Global Geopark",
+    "district": "Sai Kung",
+    "categories": [
+      "Attractions",
+      "Hiking"
+    ],
+    "description": "Discover volcanic rock landscapes and coastal geology; choose a specific visitor route before travelling.",
+    "latitude": 22.36388889,
+    "longitude": 114.375,
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Hexagonal_volcanic_tuffs_at_East_Dam_of_High_Island_Reservoir_1.jpg/960px-Hexagonal_volcanic_tuffs_at_East_Dam_of_High_Island_Reservoir_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "image_source_url": "https://commons.wikimedia.org/wiki/File:Hexagonal_volcanic_tuffs_at_East_Dam_of_High_Island_Reservoir_1.jpg",
+    "metadata_source": "https://en.wikipedia.org/wiki/Hong_Kong_UNESCO_Global_Geopark",
+    "source_page": "https://en.wikipedia.org/wiki/Hong_Kong_UNESCO_Global_Geopark",
+    "verified_on": "2026-11-30",
+    "image_license": "CC BY-SA 4.0",
+    "image_author": "Minghong"
+  }
+]

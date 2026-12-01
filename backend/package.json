@@ -1,0 +1,1 @@
+{"name":"tripchoice-backend","version":"0.1.0","private":true,"type":"module","scripts":{"dev":"node --watch src/server.js","start":"node src/server.js","check":"node --check src/server.js"},"dependencies":{"@ai-sdk/deepseek":"^3.0.92","ai":"^7.0.185","dotenv":"^16.6.0","express":"^5.1.0","mysql2":"^3.14.0"}}

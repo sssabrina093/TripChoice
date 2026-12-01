@@ -1,0 +1,333 @@
+body:has(.home) {
+    background: white;
+    overflow-x: clip
+}
+
+main:has(.home) {
+    max-width: 1160px;
+    padding: 24px 24px 0
+}
+
+.plannerHead {
+    padding: 0 max(24px, calc((100vw - 1112px)/2));
+    height: 64px;
+    gap: 18px
+}
+
+.plannerHead b {
+    white-space: nowrap;
+    color: #fa583e
+}
+
+.headSearch {
+    margin-left: auto;
+    background: #f3f4f5;
+    max-width: 225px;
+    border: 0
+}
+
+.home {
+    color: #20252a
+}
+
+.home h1,
+.home h2,
+.home h3 {
+    font-weight: 700;
+    letter-spacing: -.018em
+}
+
+.home h1,
+.home h2 {
+    font-size: clamp(24px, 2.4vw, 34px);
+    margin: 12px 0
+}
+
+.home h3 {
+    font-size: 22px;
+    margin: 0 0 18px
+}
+
+.promo {
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fdf5e9 0 76%, #ff595e 76%);
+    padding: 28px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    min-height: 218px;
+    justify-content: space-between
+}
+
+.promo small {
+    background: #ed9b2c;
+    color: white;
+    border-radius: 8px;
+    padding: 4px 9px
+}
+
+.promo p {
+    color: #67737b;
+    margin: 4px 0 18px
+}
+
+.promo button,
+.home :is(#stay, #dining) button {
+    border-radius: 40px;
+    background: #20252a;
+    color: white;
+    padding: 14px 23px;
+    font-weight: 600
+}
+
+.promo .dismiss {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: transparent;
+    color: #333;
+    padding: 6px
+}
+
+.miniMap {
+    width: 29%;
+    padding: 12px;
+    background-color: #dbe9dc;
+    background-image: repeating-linear-gradient(40deg, transparent 0 19px, #fff 20px 23px, transparent 24px 42px), repeating-linear-gradient(-60deg, transparent 0 28px, #f9ce85 29px 31px, transparent 32px 58px);
+    border-radius: 14px;
+    margin-right: 20px
+}
+
+.miniMap i {
+    display: block;
+    background: white;
+    border-radius: 6px;
+    padding: 7px;
+    width: 73%;
+    margin: 6px 0;
+    font: inherit;
+    font-size: 12px;
+    box-shadow: 0 2px 7px #0001
+}
+
+.miniMap span {
+    color: coral
+}
+
+.recent,
+.atlas,
+.twins,
+.discover {
+    margin: 70px 0
+}
+
+.rowTitle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between
+}
+
+.rowTitle button {
+    background: #fa593e;
+    color: white;
+    border-radius: 30px
+}
+
+.recent p button {
+    color: #d94b31
+}
+
+.home :is(#stay, #dining),
+.homeFoot {
+    background: #f2f3f4;
+    box-shadow: 0 0 0 100vmax #f2f3f4;
+    clip-path: inset(0 -100vmax);
+    padding: 28px 0;
+    position: relative;
+    scroll-margin-top: 65px
+}
+
+.home :is(#stay, #dining) form {
+    display: flex;
+    gap: 8px;
+    position: relative;
+    z-index: 1;
+    width: 82%
+}
+
+.home :is(#stay, #dining) label {
+    background: white;
+    padding: 7px 10px;
+    border: 1px solid #dde1e4;
+    border-radius: 8px;
+    font-size: 11px
+}
+
+.home :is(#stay, #dining) input {
+    display: block;
+    border: 0;
+    width: 100%;
+    padding: 4px 0;
+    font-size: 14px
+}
+
+.building {
+    position: absolute;
+    right: 2%;
+    bottom: -35px;
+    font: 165px Georgia;
+    color: #c7d3d1
+}
+
+.atlas {
+    height: 300px;
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #cde7fa
+}
+
+.atlas iframe {
+    height: 100%;
+    width: 100%;
+    border: 0
+}
+
+.atlas>b,
+.atlas>button,
+.atlas form {
+    position: absolute;
+    top: 12px;
+    padding: 12px;
+    border-radius: 16px
+}
+
+.atlas>b {
+    left: 12px;
+    background: #253542eb;
+    color: white
+}
+
+.atlas>button,
+.atlas form {
+    right: 12px;
+    background: white
+}
+
+.atlas form {
+    top: 62px
+}
+
+.twins,
+.homeFoot,
+.discover>div {
+    display: grid;
+    gap: 16px
+}
+
+.twins {
+    grid-template-columns: 1fr 1fr
+}
+
+.twins article {
+    padding: 22px;
+    background: #f2f3f4;
+    border-radius: 10px
+}
+
+.twins h3 {
+    display: inline
+}
+
+.twins button {
+    float: right
+}
+
+.discover>div,
+.homeFoot {
+    grid-template-columns: repeat(4, 1fr)
+}
+
+.discover button {
+    text-align: left;
+    padding: 0
+}
+
+.discover img {
+    width: 100%;
+    aspect-ratio: 3/2;
+    object-fit: cover;
+    border-radius: 9px
+}
+
+.discover strong {
+    display: block;
+    margin-top: 8px
+}
+
+.discover p {
+    font-size: 13px;
+    color: #66717b
+}
+
+.homeFoot button {
+    padding: 0
+}
+
+.headSearch {
+    min-width: 0
+}
+
+@media(max-width:800px) {
+    .plannerHead {
+        gap: 5px;
+        flex-wrap: wrap;
+        height: auto
+    }
+
+    .plannerHead nav {
+        gap: 0
+    }
+
+    .headSearch {
+        max-width: 130px
+    }
+
+    .miniMap,
+    .building {
+        display: none
+    }
+
+    .home :is(#stay, #dining) form {
+        width: 100%;
+        flex-wrap: wrap
+    }
+
+    .recent,
+    .atlas,
+    .twins,
+    .discover {
+        margin: 36px 0
+    }
+
+    .discover>div,
+    .homeFoot {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .twins {
+        grid-template-columns: 1fr
+    }
+
+    .promo {
+        min-height: auto
+    }
+
+    .rowTitle {
+        gap: 12px
+    }
+
+    .rowTitle button {
+        white-space: nowrap
+    }
+}

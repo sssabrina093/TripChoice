@@ -1,0 +1,357 @@
+body {
+    background: white
+}
+
+header.rail {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 68px;
+    height: 100vh;
+    padding: 20px 0;
+    gap: 32px;
+    flex-direction: column;
+    border-right: 1px solid #ddd;
+    background: white;
+    z-index: 5
+}
+
+.rail b,
+.bar span {
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    background: #e60036;
+    color: white;
+    font: bold italic 24px Georgia
+}
+
+.rail nav {
+    flex-direction: column;
+    gap: 15px
+}
+
+.rail nav button {
+    font: 28px Arial;
+    color: #161616;
+    border-radius: 12px
+}
+
+.bar {
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 4;
+    margin-left: 68px;
+    padding: 14px 18px;
+    display: flex;
+    gap: 14px;
+    align-items: center
+}
+
+.bar label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #e9e9e6;
+    border-radius: 14px;
+    padding: 4px 15px;
+    flex: 1;
+    font-size: 24px
+}
+
+.bar input {
+    width: 100%;
+    font-size: 15px;
+    border: 0
+}
+
+.bar span {
+    background: #ffdde2;
+    color: #222;
+    font: 16px Arial
+}
+
+body main {
+    margin: 0 0 0 68px;
+    max-width: none;
+    padding: 8px 18px 48px
+}
+
+body footer {
+    margin-left: 68px
+}
+
+.chips {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px
+}
+
+.chips button {
+    border-radius: 24px;
+    font-size: 13px
+}
+
+.chips [aria-pressed=true] {
+    background: #191919;
+    color: white
+}
+
+.spread {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+    gap: 14px
+}
+
+.feature {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid #ddd;
+    border-radius: 22px;
+    overflow: hidden;
+    min-height: clamp(410px, 37vw, 650px);
+    animation: appear .32s ease
+}
+
+.art {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: var(--paper);
+    background-image: repeating-linear-gradient(38deg, transparent 0 38px, #fff8 39px 40px, transparent 41px 88px), repeating-linear-gradient(110deg, transparent 0 21px, #52645138 22px 23px, transparent 24px 52px);
+    color: #203134;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: left;
+    padding: 8%;
+    width: 100%;
+    height: 100%
+}
+
+.art img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    mix-blend-mode: multiply;
+    opacity: .48;
+    z-index: -1
+}
+
+.art small,
+.art label {
+    font: bold 10px monospace;
+    letter-spacing: 1px;
+    background: #fff9;
+    width: fit-content;
+    padding: 5px
+}
+
+.art strong {
+    font: italic bold clamp(24px, 4vw, 70px)/1 Georgia;
+    letter-spacing: -.06em;
+    text-shadow: 0 1px 8px #fff8
+}
+
+.art em {
+    display: block;
+    font: normal 12px monospace;
+    letter-spacing: 3px;
+    margin-top: 12px
+}
+
+.style1 {
+    background-color: #e4d5b1
+}
+
+.style1 strong {
+    transform: rotate(-7deg)
+}
+
+.style2 {
+    background-color: #b9d8d3
+}
+
+.detail {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 10px
+}
+
+.actions {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px
+}
+
+.actions button {
+    background: #df0033;
+    color: white;
+    border-radius: 24px
+}
+
+.detail small,
+.detail p,
+.actions span {
+    font-size: 13px;
+    color: #555;
+    margin: 0
+}
+
+.detail h1 {
+    font-size: 28px;
+    margin: 0
+}
+
+.detail label {
+    margin-top: auto;
+    width: 100%;
+    font-size: 13px
+}
+
+.detail input {
+    margin-top: 8px;
+    border-radius: 24px;
+    width: 100%
+}
+
+.pins {
+    columns: 2;
+    column-gap: 12px
+}
+
+.pins button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    break-inside: avoid;
+    aspect-ratio: 3/4;
+    transition: transform .2s
+}
+
+.pins button:nth-child(3n) {
+    aspect-ratio: 1.25
+}
+
+.pins button:hover {
+    transform: translateY(-3px)
+}
+
+.pins strong {
+    font-size: clamp(17px, 2.3vw, 40px)
+}
+
+@keyframes appear {
+    from {
+        opacity: .45;
+        transform: translateY(4px)
+    }
+}
+
+@media(max-width:850px) {
+    .spread {
+        grid-template-columns: 1fr
+    }
+
+    .pins {
+        columns: 3
+    }
+}
+
+@media(max-width:540px) {
+    header.rail {
+        width: 48px
+    }
+
+    .rail nav button {
+        padding: 8px
+    }
+
+    .bar,
+    body main,
+    body footer {
+        margin-left: 48px
+    }
+
+    .feature {
+        grid-template-columns: 1fr
+    }
+
+    .feature>.art {
+        min-height: 230px
+    }
+
+    .pins {
+        columns: 2
+    }
+
+    .actions {
+        margin-bottom: 4px
+    }
+
+    .detail {
+        gap: 8px
+    }
+
+    .chips button {
+        padding: 7px
+    }
+
+    .bar {
+        padding: 8px
+    }
+
+    body main {
+        padding: 8px
+    }
+
+    .bar label {
+        min-width: 0
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .feature,
+    .pins button {
+        animation: none;
+        transition: none
+    }
+}
+
+.art img {
+    opacity: .91;
+    mix-blend-mode: normal;
+    filter: none
+}
+
+.pins .art {
+    padding: 5%
+}
+
+.art label,
+.art small {
+    background: #19191970;
+    color: white;
+    border-radius: 3px
+}
+
+.pins .art small {
+    display: none
+}
+
+.pins .art {
+    justify-content: flex-end
+}
